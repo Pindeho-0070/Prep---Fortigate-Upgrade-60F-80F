@@ -1,0 +1,63 @@
+https://jira.masergy.com/browse/NAE-77831
+https://jira.masergy.com/browse/NCE-15776
+https://jira.masergy.com/browse/TCIF-46424
+
+Site Address: 17222 Von Karman Ave, Irvine California 92614-6202 USA
+
+## OLD BUNDLE ##
+Tranasport1 : MB1555352 [CPI]
+Container   : CN004210
+Site ID     : 140123
+
+MB1555352 - Network Access - 50 Mbps
+MK1555353 - Cust Prvd Internet Circuit ID PON 126022
+MV1690968 - Virtual Connection - VPRN SD-WAN Secure Connector 
+MP1851629 - Service Plane - ITP Limited Data 
+MP1851630 - Service Plane - ITP Normal Data 
+MP1851631 - Service Plane - ITP Priority Data 
+MP1851628 - Service Plane - ITP Critical Data - 128 Kb
+MC004510 - Customer ID
+
+MV1690968 | MS1625529
+FortiGate-60F S/N:FGT60FTK22011467
+Hostname: MSD6-SFOK
+MGMT IP: 10.79.47.233
+MGMT GW: 10.79.47.232
+ESN1.SFOK: 64.47.137.203
+
+----------------------------------------------------------------------
+## NEW BUNDLE ##
+Tranasport1 : MB2541657 [CPI]
+Container   : CN059372
+Site ID     : 263848
+
+MB2541657 - Network Access - 100 Mbps
+MK2541662 - Cust Prvd Internet Circuit ID PON 170557
+MV2555880 - Virtual Connection - VPRN SD-WAN Secure Connector
+MP2541659 - Service Plane - ITP Priority Data
+MP2541660 - Service Plane - ITP Limited Data
+MP2541658 - Service Plane - ITP Normal Data
+MP2541661 - Service Plane - ITP Critical Data - 128 Kb
+MC004510 - Customer ID
+
+MV2555880 | MS1625529
+FortiGate-80F S/N:FGT80FTK25008993
+Hostname: MSD6-SFOK
+MGMT IP: 10.79.60.111
+MGMT GW: 10.79.60.110
+ESN1.SFOK: 64.47.137.203
+----------------------------------------------------------------------
+
+ESR1.SFOK 64.47.51.86
+
+VLAN:402
+PE IP: 100.64.150.16/31
+CE IP: 100.64.150.17/31
+ASN: 65010
+
+Internal1:192.168.185.5/24 (NNI)
+Static Route:192.168.185.1/24
+DHCP Server:192.168.185.100- 192.168.185.254
+DNS:192.168.185.22 | 192.168.185.41
+DNS:10.0.1.4 | 10.0.1.5
+Loopback IP:100.126.0.3/32
