@@ -1,0 +1,70 @@
+https://jira.masergy.com/browse/NAE-77831
+*********************************************************************************************
+SD-WAN SECURE ESN MANAGEMENT TUNNEL TEMPLATE
+
+Changelog:
+v1.0 - first release
+*********************************************************************************************
+%%MANAGEMENT BUNDLE%% - MSD Management Bundle (ex: MBxxxxxx)
+%%MSD MANAGEMENT IP%% - Management IP of MSD (ex: 10.60.x.x)
+%%ESN MANAGEMENT IP%% - Management IP of ESN, other side of /31 (ex: 10.60.x.x)
+*********************************************************************************************
+config vdom
+edit 1688895
+config vpn ipsec phase1-interface
+edit "%%MANAGEMENT BUNDLE%%"
+set type dynamic
+set interface "1688895-ext"
+set mode aggressive
+set peertype one
+set proposal aes256-sha256
+set dhgrp 14
+set peerid "%%MSD MANAGEMENT IP%%"
+set psksecret %%MANAGEMENT BUNDLE%%MGMT
+next
+end
+
+config vpn ipsec phase2-interface
+edit "%%MANAGEMENT BUNDLE%%-P2"
+set phase1name "%%MANAGEMENT BUNDLE%%"
+set proposal aes256-sha256
+set dhgrp 14
+set keepalive enable
+set keylifeseconds 28800
+set dst-subnet %%MSD MANAGEMENT IP%% 255.255.255.255
+next
+end
+
+config system interface
+edit "%%MANAGEMENT BUNDLE%%"
+set vdom "1688895"
+set ip %%ESN MANAGEMENT IP%% 255.255.255.255
+set allowaccess ping
+set type tunnel
+set remote-ip %%MSD MANAGEMENT IP%% 255.255.255.255
+set interface "1688895-ext"
+next
+end
+
+config firewall policy
+edit 0
+set srcintf "1688895-int"
+set dstintf "%%MANAGEMENT BUNDLE%%"
+set srcaddr "all"
+set dstaddr "all"
+set action accept
+set schedule "always"
+set service "ALL"
+set logtraffic disable
+next
+edit 0
+set srcintf "%%MANAGEMENT BUNDLE%%"
+set dstintf "1688895-int"
+set srcaddr "all"
+set dstaddr "all"
+set action accept
+set schedule "always"
+set service "ALL"
+set logtraffic disable
+next
+end
